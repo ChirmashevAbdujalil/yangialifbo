@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yangi Alifbo — kirill-lotin konvertori va oʻzbek klaviaturasi</title>
-  <meta name="description" content="Matn va Word hujjatlarni kirilldan lotinga, lotindan kirillga va yangi alifboga bepul oʻgiring. Onlayn oʻzbek klaviaturasi va tez yozish mashqi. Internetsiz ham ishlaydi.">
+  <meta name="description" content="Matn, Word va PowerPoint fayllarni kirilldan lotinga, lotindan kirillga va yangi alifboga bepul oʻgiring. Onlayn oʻzbek klaviaturasi va tez yozish mashqi. Internetsiz ham ishlaydi.">
   <meta name="keywords" content="kirill lotin, lotin kirill, krill lotin konvertor, oʻzbek klaviatura, yangi alifbo, word kirill lotin, tez yozish">
   <meta name="theme-color" content="#0b3a6e">
   <meta name="author" content="Abdujalil Chirmashev">
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="Yangi Alifbo">
   <meta property="og:locale" content="uz_UZ">
   <meta property="og:title" content="Yangi Alifbo — kirill-lotin konvertori va oʻzbek klaviaturasi">
-  <meta property="og:description" content="Matn va Word hujjatlarni kirill, lotin va yangi alifbo oʻrtasida bepul oʻgiring. Onlayn klaviatura va tez yozish mashqi.">
+  <meta property="og:description" content="Matn, Word va PowerPoint fayllarni kirill, lotin va yangi alifbo oʻrtasida bepul oʻgiring. Onlayn klaviatura va tez yozish mashqi.">
   <meta property="og:url" content="https://yangialifbouz.vercel.app/">
   <meta property="og:image" content="https://yangialifbouz.vercel.app/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Yangi Alifbo — Kirill, Lotin va Yangi alifbo konvertori hamda yangi oʻzbek klaviaturasi">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yangi Alifbo — kirill-lotin konvertori va oʻzbek klaviaturasi">
-  <meta name="twitter:description" content="Matn va Word hujjatlarni kirill, lotin va yangi alifbo oʻrtasida bepul oʻgiring.">
+  <meta name="twitter:description" content="Matn, Word va PowerPoint fayllarni kirill, lotin va yangi alifbo oʻrtasida bepul oʻgiring.">
   <meta name="twitter:image" content="https://yangialifbouz.vercel.app/og-image.png">
   <link rel="canonical" href="https://yangialifbouz.vercel.app/">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,6 +88,7 @@
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-ppt" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="M9.5 18v-6h2.75a1.75 1.75 0 0 1 0 3.5H9.5"/></symbol>
     <symbol id="i-word" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/><path d="m8 12 1.5 6 2.5-4.5 2.5 4.5L16 12"/></symbol>
     <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 2 21 7H3z"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
@@ -154,7 +155,7 @@
       <div class="head-row">
         <div class="page-head">
           <h1>Yozuv konvertori</h1>
-          <p>Matn va Word hujjatlarni kirill, lotin va yangi alifbo oʻrtasida amaldagi imlo qoidalari asosida oʻgiring.</p>
+          <p>Matn, Word hujjatlar va PowerPoint taqdimotlarni kirill, lotin va yangi alifbo oʻrtasida amaldagi imlo qoidalari asosida oʻgiring.</p>
         </div>
         <button class="btn word-btn" id="wordBtn" type="button" title="Konvertorni Microsoft Word dasturiga qoʻshimcha sifatida oʻrnatish">
           <svg class="i"><use href="#i-word"/></svg><span>Word dasturiga qoʻshish</span>
@@ -184,7 +185,7 @@
       </div>
 
       <div class="box docx-bar" id="docxBar" hidden>
-        <span class="docx-icon"><svg class="i"><use href="#i-word"/></svg></span>
+        <span class="docx-icon"><svg class="i"><use id="docxIcon" href="#i-word"/></svg></span>
         <div class="docx-info">
           <b id="docxName">hujjat.docx</b>
           <span id="docxMeta">Word hujjat yuklandi. Shrift, jadval va rasmlar saqlangan holda oʻgiriladi.</span>
@@ -201,11 +202,11 @@
             <b>Asl matn</b>
             <span class="badge" id="convDetected" hidden></span>
             <div class="spacer"></div>
-            <label class="btn small" title="Matn (.txt) yoki Word (.docx) faylni yuklash"><svg class="i"><use href="#i-file"/></svg><span>Fayl (.txt, .docx)</span><input type="file" id="convFile" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label>
+            <label class="btn small" title="Matn (.txt), Word (.docx) yoki PowerPoint (.pptx) faylni yuklash"><svg class="i"><use href="#i-file"/></svg><span>Fayl (.txt, .docx, .pptx)</span><input type="file" id="convFile" accept=".txt,.docx,.pptx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden></label>
             <button class="btn small" id="convPaste" title="Bufer xotiradan joylash"><svg class="i"><use href="#i-paste"/></svg><span>Joylash</span></button>
             <button class="btn small ghost" id="convClear" title="Tozalash" aria-label="Tozalash"><svg class="i"><use href="#i-trash"/></svg></button>
           </div>
-          <textarea id="convIn" spellcheck="false" placeholder="Oʻgiriladigan matnni kiriting, joylang yoki .txt / .docx faylni shu yerga tashlang…"></textarea>
+          <textarea id="convIn" spellcheck="false" placeholder="Oʻgiriladigan matnni kiriting, joylang yoki .txt / .docx / .pptx faylni shu yerga tashlang…"></textarea>
           <div class="conv-foot" id="convInCount">0 belgi</div>
         </div>
         <div class="conv-box">
@@ -234,7 +235,7 @@
           <div class="tool-group">
             <button class="btn" id="copyBtn" title="Nusxa olish (Ctrl+Shift+C)"><svg class="i"><use href="#i-copy"/></svg><span>Nusxa olish</span></button>
             <button class="btn" id="downloadBtn" title="Matnni .txt fayl sifatida yuklab olish"><svg class="i"><use href="#i-download"/></svg><span>Yuklab olish</span></button>
-            <label class="btn" title="Matn (.txt) yoki Word (.docx) faylni ochish"><svg class="i"><use href="#i-file"/></svg><span>Faylni ochish</span><input type="file" id="openFile" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label>
+            <label class="btn" title="Matn (.txt), Word (.docx) yoki PowerPoint (.pptx) faylni ochish"><svg class="i"><use href="#i-file"/></svg><span>Faylni ochish</span><input type="file" id="openFile" accept=".txt,.docx,.pptx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden></label>
             <span class="tool-sep"></span>
             <button class="btn" id="fixBtn" title="o' g' va tutuq belgilarini toʻgʻri ʻ ʼ belgilariga almashtirish"><svg class="i"><use href="#i-spell"/></svg><span>Imloni tuzatish</span></button>
             <button class="btn" id="toConverterBtn" title="Matnni konvertorga yuborish"><svg class="i"><use href="#i-convert"/></svg><span>Oʻgirish</span></button>
@@ -421,7 +422,7 @@
       <div class="modal-body help">
         <h4>Boʻlimlar</h4>
         <ul>
-          <li><b>Konvertor</b> — matn va Word (.docx) hujjatlarni Kirill, Lotin va Yangi alifbo oʻrtasida oʻgirish. Word hujjatning formatlashi (shrift, jadval, rasm) saqlanadi.</li>
+          <li><b>Konvertor</b> — matn, Word (.docx) hujjatlar va PowerPoint (.pptx) taqdimotlarni Kirill, Lotin va Yangi alifbo oʻrtasida oʻgirish. Formatlash (shrift, jadval, rasm, slayd dizayni, animatsiyalar) saqlanadi.</li>
           <li><b>Klaviatura</b> — Lotin, Кирилл yoki Yangi alifboda matn kiritish. Kompyuter tili inglizcha yoki ruscha boʻlsa ham, matn tanlangan yozuvda yoziladi.</li>
           <li><b>Mashq</b> — tez yozishni oʻrganish: darslar, vaqt, soʻz/daqiqa, aniqlik, xatolar xaritasi va natijalar tarixi.</li>
           <li><b>Alifbo</b> — harflar jadvali va misollar.</li>

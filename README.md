@@ -17,7 +17,12 @@ Dasturchi: **Abdujalil Chirmashev** · Dastur homiysi: **Andijon davlat texnika 
 - **Word (.docx) hujjatlarni oʻgirish**: hujjat yuklanadi, oʻgiriladi va yana .docx sifatida
   yuklab olinadi. Shrift, qalin/kursiv, jadval, rasm, kolontitul va izohlar saqlanadi.
   Hujjat faqat brauzerda qayta ishlanadi — hech qayerga yuborilmaydi.
-- Faylni (.txt yoki .docx) matn maydoniga sudrab tashlash mumkin.
+- **PowerPoint (.pptx) taqdimotlarni oʻgirish**: slaydlar, maʼruzachi izohlari, jadvallar,
+  matn qutilari, SmartArt, diagramma sarlavhalari va bosh shablondagi matnlar oʻgiriladi.
+  Slayd dizayni, shrift, rang, rasm va animatsiyalar oʻzgarmaydi; shablonlardagi
+  “Click to add title” kabi boʻsh joy yozuvlariga tegilmaydi.
+- Word hujjatlarida diagramma sarlavhalari va SmartArt ham oʻgiriladi.
+- Faylni (.txt, .docx yoki .pptx) matn maydoniga sudrab tashlash mumkin.
 - Fayldan yuklash, nusxa olish, saqlash, natijani muharrirga oʻtkazish.
 
 ### Word qoʻshimchasi (Microsoft Word ichida)
@@ -99,7 +104,7 @@ js/keyboard.js    — ekrandagi klaviatura komponenti
 js/data.js        — mashq uchun soʻzlar va maqollar
 js/trainer.js     — tez yozish mashqi
 js/app.js         — asosiy ilova
-js/docx.js        — Word (.docx) hujjatlarni oʻgirish
+js/docx.js        — Word (.docx) va PowerPoint (.pptx) fayllarni oʻgirish
 js/ads.js         — reklama joylari
 js/vendor/        — JSZip kutubxonasi (Word fayllar uchun, MIT litsenziya)
 ads.json          — reklamalar roʻyxati (admin panel yaratadi)

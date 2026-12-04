@@ -604,6 +604,8 @@ main { flex: 1; padding-top: 24px; padding-bottom: 40px; }
 .docx-info b { font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .docx-info span { font-size: .82rem; color: var(--muted); }
 .docx-actions { display: flex; gap: 6px; align-items: center; }
+.docx-bar.kind-pptx { border-left-color: #c43e1c; }
+.docx-bar.kind-pptx .docx-icon { background: #c43e1c; }
 .conv-box textarea.drop { outline: 2px dashed var(--accent); outline-offset: -8px; background: var(--primary-soft); }
 
 /* ---------- Reklama joylari ---------- */

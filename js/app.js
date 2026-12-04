@@ -102,27 +102,32 @@
   }
 
   /*
-   * Faylni o'qish: .txt — matn sifatida, .docx — Word hujjat sifatida.
-   * cb(text, docx) — docx: { name, size, buffer } yoki null
+   * Faylni o'qish: .txt — matn sifatida, .docx / .pptx — Word / PowerPoint fayli sifatida.
+   * cb(text, office) — office: { name, size, buffer, kind: 'docx' | 'pptx', count } yoki null
    */
+  var OLD_OFFICE_MSG = {
+    doc: 'Eski .doc formati qoʻllab-quvvatlanmaydi. Word dasturida “.docx” sifatida saqlang',
+    ppt: 'Eski .ppt formati qoʻllab-quvvatlanmaydi. PowerPoint dasturida “.pptx” sifatida saqlang'
+  };
   function readAnyFile(f, cb) {
     if (!f) return;
-    if (window.UzDocx.isDocName(f.name)) {
-      toast('Eski .doc formati qoʻllab-quvvatlanmaydi. Word dasturida “.docx” sifatida saqlang', 'error');
+    if (window.UzDocx.isOldOfficeName(f.name)) {
+      toast(OLD_OFFICE_MSG[/\.ppt$/i.test(f.name) ? 'ppt' : 'doc'], 'error');
       return;
     }
     if (f.size > 50 * 1024 * 1024) { toast('Fayl juda katta (50 MB dan ortiq)', 'error'); return; }
     var r = new FileReader();
     r.onerror = function () { toast('Faylni oʻqib boʻlmadi', 'error'); };
-    if (window.UzDocx.isDocxName(f.name)) {
+    if (window.UzDocx.isOfficeName(f.name)) {
+      var byName = window.UzDocx.kindOfName(f.name);
       r.onload = function () {
         var buf = r.result;
-        window.UzDocx.extractText(buf).then(function (text) {
-          cb(text, { name: f.name, size: f.size, buffer: buf });
+        window.UzDocx.inspect(buf).then(function (info) {
+          cb(info.text, { name: f.name, size: f.size, buffer: buf, kind: info.kind, count: info.count });
         }, function (err) {
-          toast(err && err.message === 'old-doc'
-            ? 'Bu eski .doc formatidagi fayl. Word dasturida “.docx” sifatida saqlang'
-            : 'Word faylni ochib boʻlmadi', 'error');
+          toast(err && err.message === 'old-office'
+            ? OLD_OFFICE_MSG[byName === 'pptx' ? 'ppt' : 'doc']
+            : (byName === 'pptx' ? 'PowerPoint faylni' : 'Word faylni') + ' ochib boʻlmadi', 'error');
         });
       };
       r.readAsArrayBuffer(f);
@@ -262,7 +267,7 @@
   $('openFile').onchange = function () {
     readFile(this, function (t, docx) {
       replaceEditorText(t);
-      toast(docx ? 'Word hujjat matni ochildi' : 'Fayl ochildi');
+      toast(docx ? KIND_LABEL[docx.kind] + ' matni ochildi' : 'Fayl ochildi');
     });
   };
   $('fixBtn').onclick = function () {
@@ -557,7 +562,7 @@
   convIn.addEventListener('input', function () {
     if (docx && !docx.edited) {
       docx.edited = true;
-      $('docxMeta').textContent = 'Diqqat: matn maydonidagi oʻzgarishlar Word faylga taʼsir qilmaydi — hujjat asl holidan oʻgiriladi.';
+      $('docxMeta').textContent = 'Diqqat: matn maydonidagi oʻzgarishlar ' + (docx.kind === 'pptx' ? 'PowerPoint' : 'Word') + ' faylga taʼsir qilmaydi — fayl asl holidan oʻgiriladi.';
     }
     clearTimeout(convTimer);
     convTimer = setTimeout(runConvert, convIn.value.length > 20000 ? 250 : 30);
@@ -581,8 +586,9 @@
   $('convDownload').onclick = function () { downloadText(convOut.value, 'natija-' + $('convTo').value + '.txt'); };
   $('convClear').onclick = function () { closeDocx(); convIn.value = ''; store.set('ya_conv', ''); runConvert(); convIn.focus(); };
 
-  /* --- Word (.docx) hujjatlar --- */
-  var docx = null;
+  /* --- Word (.docx) va PowerPoint (.pptx) fayllar --- */
+  var docx = null;   // yuklangan Office fayl: { name, size, buffer, kind, count, text }
+  var KIND_LABEL = { docx: 'Word hujjat', pptx: 'PowerPoint taqdimot' };
   function fmtSize(n) {
     return n < 1024 * 1024 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1024 / 1024).toFixed(1) + ' MB';
   }
@@ -594,10 +600,15 @@
       if (doc) {
         docx = doc;
         docx.text = text;
+        var ppt = doc.kind === 'pptx';
         $('docxName').textContent = doc.name;
-        $('docxMeta').textContent = fmtSize(doc.size) + ' · Shrift, jadval va rasmlar saqlangan holda oʻgiriladi. Yoʻnalishni tanlab, faylni yuklab oling.';
+        $('docxMeta').textContent = fmtSize(doc.size) + (ppt ? ' · ' + doc.count + ' ta slayd · Dizayn, shrift, rasmlar va animatsiyalar saqlangan holda oʻgiriladi.'
+          : ' · Shrift, jadval va rasmlar saqlangan holda oʻgiriladi.') + ' Yoʻnalishni tanlab, faylni yuklab oling.';
+        $('docxBar').classList.toggle('kind-pptx', ppt);
+        $('docxIcon').setAttribute('href', ppt ? '#i-ppt' : '#i-word');
+        $('docxDownload').querySelector('span').textContent = 'Oʻgirilgan ' + (ppt ? 'PowerPoint' : 'Word') + ' faylni yuklab olish';
         $('docxBar').hidden = false;
-        toast('Word hujjat yuklandi');
+        toast(KIND_LABEL[doc.kind] + ' yuklandi');
       } else {
         toast('Fayl yuklandi');
       }
@@ -621,16 +632,18 @@
     var from = $('convFrom').value;
     var to = $('convTo').value;
     var suffix = { lotin: 'lotin', kirill: 'kirill', yangi: 'yangi-alifbo' }[to];
-    var name = docx.name.replace(/\.docx$/i, '') + '_' + suffix + '.docx';
+    var ext = '.' + docx.kind;
+    var name = docx.name.replace(/\.(docx|pptx)$/i, '') + '_' + suffix + ext;
+    var label0 = docx.kind === 'pptx' ? 'PowerPoint fayl' : 'Word fayl';
     btn.disabled = true;
     var label = btn.querySelector('span');
     var old = label.textContent;
     label.textContent = 'Tayyorlanmoqda…';
-    window.UzDocx.convertDocx(docx.buffer, from, to, { variant: S.variant, ascii: S.convAscii })
+    window.UzDocx.convertFile(docx.buffer, from, to, { variant: S.variant, ascii: S.convAscii })
       .then(function (blob) {
         downloadBlob(blob, name);
-        toast('Word fayl tayyor: ' + name);
-      }, function () { toast('Word faylni oʻgirishda xatolik yuz berdi', 'error'); })
+        toast(label0 + ' tayyor: ' + name);
+      }, function () { toast(label0 + 'ni oʻgirishda xatolik yuz berdi', 'error'); })
       .then(function () { btn.disabled = false; label.textContent = old; });
   };
   // Faylni matn maydoniga sudrab tashlash
